@@ -27,6 +27,20 @@ export function setupCharLimits(prefix = '') {
   });
 }
 
+export function resetCounters(prefix = '') {
+  ['title', 'body', 'tags'].forEach(field => {
+    const input = document.getElementById(`${prefix}${field}`);
+    const counter = document.getElementById(`${prefix}${field}-counter`);
+    const warn = document.getElementById(`${prefix}${field}-warn`);
+    if (!input || !counter || !warn) return;
+    const limit = LIMITS[field];
+    counter.textContent = `0 / ${limit}`;
+    counter.className = 'char-counter';
+    input.classList.remove('over-limit');
+    warn.classList.remove('show');
+  });
+}
+
 export function hasOverLimit(prefix = '') {
   return ['title', 'body', 'tags'].some(field => {
     const input = document.getElementById(`${prefix}${field}`);

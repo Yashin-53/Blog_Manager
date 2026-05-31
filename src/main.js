@@ -1,7 +1,7 @@
 // src/main.js
 import { addBlog, deleteBlog, updateBlog, getBlogs, getAllTags } from './js/data.js';
 import { renderBlogList, renderTagFilter, bindListEvents, setActiveTag } from './js/ui.js';
-import { setupCharLimits, hasOverLimit } from './js/charLimit.js';
+import { setupCharLimits, hasOverLimit, resetCounters  } from './js/charLimit.js';
 
 
 const form = document.getElementById('blog-form');
@@ -39,6 +39,7 @@ form.addEventListener('submit', e => {
   if (!title || !body) return;
   addBlog({ id: Date.now(), title, body, tags });
   form.reset();
+  resetCounters('');   // ← add this
   refresh();
 });
 
